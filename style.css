@@ -1,0 +1,236 @@
+
+:root {
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --teal-hover: #0D9488;
+    --bg: #F8FAFC;
+    --white: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+
+    --font: "Inter", system-ui, -apple-system, sans-serif;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(11, 31, 58, 0.06);
+    --shadow-hover: 0 6px 16px rgba(11, 31, 58, 0.1);
+
+    --s-1: 8px;
+    --s-2: 16px;
+    --s-3: 24px;
+    --s-4: 32px;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Layout Container (Phone default: 360px+) */
+.container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: var(--s-2);
+}
+
+/* Header */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-1);
+    margin-bottom: var(--s-3);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+}
+
+.brand-icon {
+    font-size: 24px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.date {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+}
+
+/* Stats Row (1 column on phone) */
+.stats-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+}
+
+.stat-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-3);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.stat-value.highlight {
+    color: var(--teal);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: var(--s-1);
+}
+
+/* Habits Section */
+.section-heading {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: var(--s-2);
+}
+
+/* Habit Grid (1 column on phone) */
+.habit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+}
+
+.habit-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-3);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.habit-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.habit-emoji {
+    font-size: 24px;
+}
+
+.habit-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.habit-streak {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: var(--s-1);
+}
+
+.complete-btn {
+    margin-top: auto;
+    padding: var(--s-1) var(--s-2);
+    background-color: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.complete-btn:hover {
+    background-color: var(--teal-hover);
+}
+
+
+.footer {
+    margin-top: var(--s-4);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.footer a {
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+
+@media (min-width: 768px) {
+    .container {
+        padding: var(--s-3);
+    }
+
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stats-section {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--s-3);
+    }
+
+    .habit-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--s-3);
+    }
+}
+
+
+@media (min-width: 1280px) {
+    .container {
+        padding: var(--s-4) var(--s-3);
+    }
+
+    .habit-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
