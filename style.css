@@ -20,7 +20,7 @@
     --s-4: 32px;
 }
 
-/* Reset */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -34,7 +34,7 @@ body {
     line-height: 1.5;
 }
 
-/* Layout Container (Phone default: 360px+) */
+
 .container {
     width: 100%;
     max-width: 1040px;
@@ -42,7 +42,7 @@ body {
     padding: var(--s-2);
 }
 
-/* Header */
+
 .header {
     display: flex;
     flex-direction: column;
@@ -72,14 +72,14 @@ body {
     color: var(--muted);
 }
 
-/* Main Content */
+
 .main-content {
     display: flex;
     flex-direction: column;
     gap: var(--s-4);
 }
 
-/* Stats Row (1 column on phone) */
+
 .stats-section {
     display: grid;
     grid-template-columns: 1fr;
@@ -116,7 +116,7 @@ body {
     margin-top: var(--s-1);
 }
 
-/* Habits Section */
+
 .section-heading {
     font-size: 18px;
     font-weight: 600;
@@ -124,7 +124,6 @@ body {
     margin-bottom: var(--s-2);
 }
 
-/* Habit Grid (1 column on phone) */
 .habit-grid {
     display: grid;
     grid-template-columns: 1fr;
