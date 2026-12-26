@@ -15,22 +15,24 @@
 
     <div class="container">
 
-        <!-- Header -->
         <header class="header">
             <div class="brand">
                 <span class="brand-icon" aria-hidden="true">🌱</span>
                 <h1 class="logo">Habitly</h1>
             </div>
-            <p class="date">Tuesday, 15 December 2026</p>
+            <p class="date" id="today-date">Thursday, 24 December 2026</p>
         </header>
 
-        <!-- Main Content -->
         <main class="main-content">
 
-            <!-- Summary Stats Row -->
+            <section class="quote-card" aria-label="Daily quote">
+                <p class="quote-text" id="quote-text">Loading...</p>
+                <p class="quote-author" id="quote-author"></p>
+            </section>
+
             <section class="stats-section" aria-label="Summary statistics">
                 <div class="stat-card">
-                    <p class="stat-value">3/5</p>
+                    <p class="stat-value" id="done-today-stat">0/0</p>
                     <p class="stat-label">Done today</p>
                 </div>
                 <div class="stat-card">
@@ -43,45 +45,41 @@
                 </div>
             </section>
 
-            <!-- Habit Cards Grid -->
+            <section class="add-section" aria-label="Add a habit">
+                <h2 class="section-heading">Add a habit</h2>
+                <form class="habit-form" id="habit-form" novalidate>
+                    <div class="form-row">
+                        <input
+                            type="text"
+                            id="habit-input"
+                            class="habit-input"
+                            placeholder="Habit name"
+                            aria-label="Habit name"
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="add-btn">Add</button>
+                    </div>
+                    <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Pick an emoji">
+                        <button type="button" class="emoji-btn active" data-emoji="💧">💧</button>
+                        <button type="button" class="emoji-btn" data-emoji="📚">📚</button>
+                        <button type="button" class="emoji-btn" data-emoji="🏃">🏃</button>
+                        <button type="button" class="emoji-btn" data-emoji="🧘">🧘</button>
+                        <button type="button" class="emoji-btn" data-emoji="💻">💻</button>
+                        <button type="button" class="emoji-btn" data-emoji="🥗">🥗</button>
+                        <button type="button" class="emoji-btn" data-emoji="😴">😴</button>
+                        <button type="button" class="emoji-btn" data-emoji="✍️">✍️</button>
+                    </div>
+                    <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
             <section class="habits-section" aria-label="Your habits">
                 <h2 class="section-heading">Your habits</h2>
-
-                <div class="habit-grid">
-                    <article class="habit-card">
-                        <span class="habit-emoji" aria-hidden="true">💧</span>
-                        <h3 class="habit-name">Drink 2L Water</h3>
-                        <p class="habit-streak">7 days</p>
-                        <button type="button" class="complete-btn">Complete</button>
-                    </article>
-
-                    <article class="habit-card">
-                        <span class="habit-emoji" aria-hidden="true">📚</span>
-                        <h3 class="habit-name">Read 20 Pages</h3>
-                        <p class="habit-streak">12 days</p>
-                        <button type="button" class="complete-btn">Complete</button>
-                    </article>
-
-                    <article class="habit-card">
-                        <span class="habit-emoji" aria-hidden="true">🏃</span>
-                        <h3 class="habit-name">Morning Walk</h3>
-                        <p class="habit-streak">5 days</p>
-                        <button type="button" class="complete-btn">Complete</button>
-                    </article>
-
-                    <article class="habit-card">
-                        <span class="habit-emoji" aria-hidden="true">🧘</span>
-                        <h3 class="habit-name">10-Min Stretch</h3>
-                        <p class="habit-streak">4 days</p>
-                        <button type="button" class="complete-btn">Complete</button>
-                    </article>
-
-                    <article class="habit-card">
-                        <span class="habit-emoji" aria-hidden="true">💻</span>
-                        <h3 class="habit-name">Code for 45 Mins</h3>
-                        <p class="habit-streak">9 days</p>
-                        <button type="button" class="complete-btn">Complete</button>
-                    </article>
+                <div class="habit-grid" id="habit-grid"></div>
+                <div class="empty-state" id="empty-state" hidden>
+                    <span class="empty-emoji" aria-hidden="true">🌱</span>
+                    <h3 class="empty-title">No habits yet</h3>
+                    <p class="empty-text">Add your first habit above to start tracking today.</p>
                 </div>
             </section>
 
@@ -93,6 +91,7 @@
 
     </div>
 
+    <script src="script.js" defer></script>
 </body>
 
 </html>
